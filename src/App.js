@@ -1,25 +1,34 @@
-import logo from './logo.svg';
+import React,{useState} from'react'
+/*import Card from'./Components/Card';
+import phr from'./assets/img/OIP.jpg'
+import phr from'./assets/img/OIP.jpg'
+*/
+import PopupForm from'./Components/PopupForm';
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+const App=() =>{
+  
+    
+       /* <div className="card-container">
+      <Card title="Medicin change"  description={<>img elements must have an alt prop,<br />either with meaningful text,<br/> or an empty string</>} 
+        src={phr} 
+      />
+      <Card src={phr} title={"Medicin Change"} description={<>img elements must have an alt prop,<br/>either with meaningful text ,<br/>or an empty string</>}/>
+
+    </div>*/
+    const [show,setShow]=useState(false);
+    const fromClose=()=>{
+      setShow(false);
+    }
+   return(
+    <div>
+      {show?<PopupForm closeForm={fromClose}/>:
+      (
+        <button onClick={()=>setShow(true)}>open form</button>
+      )}
     </div>
-  );
+   ) 
 }
+
 
 export default App;
